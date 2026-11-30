@@ -43,7 +43,7 @@ if(NOT TARGET aw::tpl)
     aw_fetch_dependency(
         NAME aw_tpl
         GIT_REPOSITORY https://github.com/ai-warevo/tpl.git
-        GIT_TAG v3.1.0
+        GIT_TAG main
         OPTIONS
             AW_TPL_BUILD_TESTS OFF
             AW_TPL_BUILD_EXAMPLES OFF
