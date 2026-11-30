@@ -29,6 +29,16 @@ option(TOBUS_ENABLE_RABBITMQ "Enable the RabbitMQBus stub (header-only)" OFF)
 option(TOBUS_ENABLE_KAFKA "Enable the KafkaBus stub (header-only)" OFF)
 option(TOBUS_ENABLE_JSON "Build with nlohmann/json support for JsonEventTraits" OFF)
 
+# CMake 4.3 sets empty FETCHCONTENT_SOURCE_DIR_<X> cache entries the moment
+# FetchContent_Declare is called, so DEFINED returns true for empty strings.
+# Clear them before aw_fetch_dependency so the normal resolution path runs.
+foreach(_dep IN ITEMS AW_TPL CATCH2 NLOHMANN_JSON)
+    if(DEFINED "FETCHCONTENT_SOURCE_DIR_${_dep}" AND
+            "${FETCHCONTENT_SOURCE_DIR_${_dep}}" STREQUAL "")
+        unset("FETCHCONTENT_SOURCE_DIR_${_dep}" CACHE)
+    endif()
+endforeach()
+
 if(NOT TARGET aw::tpl)
     aw_fetch_dependency(
         NAME aw_tpl
@@ -135,4 +145,14 @@ endif()
 if(TOBUS_BUILD_EXAMPLES)
     add_subdirectory(examples)
 endif()
+
+# Clear empty FETCHCONTENT_SOURCE_DIR cache entries again before aw_setup_tests,
+# since CMake recreates them between dependency fetches.
+foreach(_dep IN ITEMS CATCH2)
+    if(DEFINED "FETCHCONTENT_SOURCE_DIR_${_dep}" AND
+            "${FETCHCONTENT_SOURCE_DIR_${_dep}}" STREQUAL "")
+        unset("FETCHCONTENT_SOURCE_DIR_${_dep}" CACHE)
+    endif()
+endforeach()
+
 aw_setup_tests(OPTION TOBUS_BUILD_TESTS DIRECTORY tests)
