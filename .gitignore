@@ -2,6 +2,7 @@
 build/
 out/
 cmake-build-*/
+dost/
 
 # CMake generated files
 CMakeCache.txt
@@ -11,6 +12,9 @@ install_manifest.txt
 compile_commands.json
 CTestTestfile.cmake
 _deps/
+coverage.xml
+htmlcov/
+lint_output.txt
 
 # Visual Studio / MSVC
 .vs/
