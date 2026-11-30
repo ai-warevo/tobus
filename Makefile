@@ -2,9 +2,9 @@ VERSION ?= 0.0.1
 PRESET  ?= gcc-15-debug
 
 # ── Format & Lint ──
-CLANG_FORMAT ?= clang-format-18
+CLANG_FORMAT ?= clang-format-22
 LINT_PRESET  ?= clang22-libcxx-debug
-CLANG_TIDY   ?= clang-tidy-18
+CLANG_TIDY   ?= clang-tidy-22
 CLANG_TIDY_WARNINGS_AS_ERRORS ?= --warnings-as-errors='*'
 
 # ── Coverage ──
