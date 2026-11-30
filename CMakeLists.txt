@@ -47,7 +47,15 @@ if(NOT TARGET aw::tpl)
         OPTIONS
             AW_TPL_BUILD_TESTS OFF
             AW_TPL_BUILD_EXAMPLES OFF
-            AW_TPL_INSTALL ${TOBUS_INSTALL})
+            AW_TPL_INSTALL OFF)
+    # Mark that aw_tpl was fetched (from ../tpl, since target exists now but wasn't before)
+    set(TOBUS_AW_TPL_FETCHED TRUE)
+endif()
+
+# When aw_tpl is from parent directory (../tpl), it manages its own install+export.
+# tobus cannot export it, so disable install to avoid CMake errors.
+if(TOBUS_AW_TPL_FETCHED AND TOBUS_INSTALL)
+    set(TOBUS_INSTALL OFF)
 endif()
 
 if(TOBUS_ENABLE_JSON AND NOT TARGET nlohmann_json::nlohmann_json)
