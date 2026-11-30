@@ -80,4 +80,4 @@ struct std::hash<aw::tobus::EventTypeId> {
     }
 };
 
-#endif  // AW_TOBUS_EVENT_TYPE_ID_HPP
+#endif // AW_TOBUS_EVENT_TYPE_ID_HPP

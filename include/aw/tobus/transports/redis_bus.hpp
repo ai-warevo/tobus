@@ -47,4 +47,4 @@ inline void RedisBus::send_frame(const Frame&) {
 
 } // namespace aw::tobus
 
-#endif  // AW_TOBUS_TRANSPORTS_REDIS_BUS_HPP
+#endif // AW_TOBUS_TRANSPORTS_REDIS_BUS_HPP

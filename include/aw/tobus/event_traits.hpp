@@ -80,4 +80,4 @@ template <typename T>
 
 } // namespace aw::tobus
 
-#endif  // AW_TOBUS_EVENT_TRAITS_HPP
+#endif // AW_TOBUS_EVENT_TRAITS_HPP

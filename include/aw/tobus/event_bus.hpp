@@ -98,4 +98,4 @@ protected:
 
 } // namespace aw::tobus
 
-#endif  // AW_TOBUS_EVENT_BUS_HPP
+#endif // AW_TOBUS_EVENT_BUS_HPP

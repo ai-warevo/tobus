@@ -49,4 +49,4 @@ inline constexpr std::array<TransportKind, 9> all_transport_kinds{
 
 } // namespace aw::tobus
 
-#endif  // AW_TOBUS_TRANSPORT_KIND_HPP
+#endif // AW_TOBUS_TRANSPORT_KIND_HPP

@@ -24,4 +24,4 @@
 #include <aw/tobus/subscription.hpp>
 #include <aw/tobus/transport_kind.hpp>
 
-#endif  // AW_TOBUS_TOBUS_HPP
+#endif // AW_TOBUS_TOBUS_HPP

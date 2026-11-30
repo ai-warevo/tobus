@@ -41,4 +41,4 @@ private:
 
 } // namespace aw::tobus
 
-#endif  // AW_TOBUS_TRANSPORTS_IN_PROCESS_BUS_HPP
+#endif // AW_TOBUS_TRANSPORTS_IN_PROCESS_BUS_HPP

@@ -43,8 +43,8 @@ namespace aw::tobus {
  */
 template <typename T>
 struct BinaryEventTraits {
-     /* Must be set by the user to a unique name for this event type. */
-     static constexpr std::string_view name{};
+    /* Must be set by the user to a unique name for this event type. */
+    static constexpr std::string_view name{};
 
     static std::vector<std::byte> serialize(const T& event) {
         constexpr std::size_t MaxSize = 255;
@@ -104,4 +104,4 @@ struct BinaryEventTraits {
 
 } // namespace aw::tobus
 
-#endif  // AW_TOBUS_EVENT_TRAITS_BINARY_EVENT_TRAITS_HPP
+#endif // AW_TOBUS_EVENT_TRAITS_BINARY_EVENT_TRAITS_HPP

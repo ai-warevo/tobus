@@ -92,4 +92,4 @@ private:
 
 } // namespace aw::tobus::detail
 
-#endif  // AW_TOBUS_DETAIL_DISPATCHER_HPP
+#endif // AW_TOBUS_DETAIL_DISPATCHER_HPP

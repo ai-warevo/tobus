@@ -29,4 +29,4 @@ protected:
 
 } // namespace aw::tobus
 
-#endif  // AW_TOBUS_TRANSPORTS_UNIX_SOCKET_BUS_HPP
+#endif // AW_TOBUS_TRANSPORTS_UNIX_SOCKET_BUS_HPP

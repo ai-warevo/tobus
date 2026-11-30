@@ -85,4 +85,4 @@ struct JsonEventTraits {
 
 } // namespace aw::tobus
 
-#endif  // AW_TOBUS_EVENT_TRAITS_JSON_EVENT_TRAITS_HPP
+#endif // AW_TOBUS_EVENT_TRAITS_JSON_EVENT_TRAITS_HPP

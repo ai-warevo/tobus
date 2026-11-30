@@ -47,4 +47,4 @@ inline void ZeroMQBus::send_frame(const Frame&) {
 
 } // namespace aw::tobus
 
-#endif  // AW_TOBUS_TRANSPORTS_ZEROMQ_BUS_HPP
+#endif // AW_TOBUS_TRANSPORTS_ZEROMQ_BUS_HPP

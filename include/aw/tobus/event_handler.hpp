@@ -31,4 +31,4 @@ using ErrorHandler = aw::tpl::threading::tasks::ErrorHandler;
 
 } // namespace aw::tobus
 
-#endif  // AW_TOBUS_EVENT_HANDLER_HPP
+#endif // AW_TOBUS_EVENT_HANDLER_HPP

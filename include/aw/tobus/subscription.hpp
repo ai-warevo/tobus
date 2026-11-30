@@ -66,4 +66,4 @@ private:
 
 } // namespace aw::tobus
 
-#endif  // AW_TOBUS_SUBSCRIPTION_HPP
+#endif // AW_TOBUS_SUBSCRIPTION_HPP

@@ -33,4 +33,4 @@ public:
 
 } // namespace aw::tobus
 
-#endif  // AW_TOBUS_EVENT_BUS_FACTORY_HPP
+#endif // AW_TOBUS_EVENT_BUS_FACTORY_HPP

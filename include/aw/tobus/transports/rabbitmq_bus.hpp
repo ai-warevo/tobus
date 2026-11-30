@@ -47,4 +47,4 @@ inline void RabbitMQBus::send_frame(const Frame&) {
 
 } // namespace aw::tobus
 
-#endif  // AW_TOBUS_TRANSPORTS_RABBITMQ_BUS_HPP
+#endif // AW_TOBUS_TRANSPORTS_RABBITMQ_BUS_HPP

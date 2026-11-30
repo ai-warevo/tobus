@@ -47,4 +47,4 @@ inline void KafkaBus::send_frame(const Frame&) {
 
 } // namespace aw::tobus
 
-#endif  // AW_TOBUS_TRANSPORTS_KAFKA_BUS_HPP
+#endif // AW_TOBUS_TRANSPORTS_KAFKA_BUS_HPP

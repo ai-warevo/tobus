@@ -115,4 +115,4 @@ inline std::string deserialize_string(std::span<const std::byte>& span) {
 
 } // namespace aw::tobus::detail
 
-#endif  // AW_TOBUS_DETAIL_BINARY_EVENT_TRAITS_HELPERS_HPP
+#endif // AW_TOBUS_DETAIL_BINARY_EVENT_TRAITS_HELPERS_HPP

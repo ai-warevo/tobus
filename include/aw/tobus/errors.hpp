@@ -47,4 +47,4 @@ public:
 
 } // namespace aw::tobus
 
-#endif  // AW_TOBUS_ERRORS_HPP
+#endif // AW_TOBUS_ERRORS_HPP
