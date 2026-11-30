@@ -19,6 +19,27 @@ Maintainer notes (see CLAUDE.md, "Changelog & releases"):
 - Comprehensive `FramedBus` test coverage for edge cases: origin filtering, deserialization errors, type collisions, and transport error handling in `test_framed_bus_coverage.cpp`
 - Comprehensive error exception test coverage in `test_errors_coverage.cpp`: all `TransportKind` values, exception message formatting, and inheritance hierarchy
 
+## [0.5.7] - 2026-11-30
+
+### Fixed
+
+- fixes
+- fixes
+- fixes
+- fixes
+- disable install when aw_tpl is from parent directory
+- fixes
+- fixes
+- fixes
+- clear empty FETCHCONTENT_SOURCE_DIR cache entries for CMake 4.3 compatibility
+- fixes
+- mark unused subscription variables as [[maybe_unused]] for clang-tidy
+- add --coverage flags when TOBUS_ENABLE_COVERAGE is ON
+- add --coverage flags when TOBUS_ENABLE_COVERAGE is ON
+- don't exclude tests from coverage — tests generate coverage data
+- use exclude instead of filter for gcovr coverage
+- remove trailing slashes from gcovr_source_filter
+
 ## [0.5.6] - 2026-11-22
 
 ### Changed
