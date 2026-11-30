@@ -62,6 +62,7 @@ if(TOBUS_ENABLE_JSON AND NOT TARGET nlohmann_json::nlohmann_json)
             JSON_BuildTests OFF)
 endif()
 
+add_subdirectory(include)
 add_subdirectory(src)
 
 if(TOBUS_BUILD_EXAMPLES)

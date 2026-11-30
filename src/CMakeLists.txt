@@ -7,32 +7,6 @@ set(TOBUS_SOURCES
     transports/in_process_bus.cpp
     transports/framed_bus.cpp)
 
-set(TOBUS_HEADERS
-    ../include/aw/tobus/errors.hpp
-    ../include/aw/tobus/event_bus.hpp
-    ../include/aw/tobus/event_bus_config.hpp
-    ../include/aw/tobus/event_bus_factory.hpp
-    ../include/aw/tobus/event_handler.hpp
-    ../include/aw/tobus/event_traits.hpp
-    ../include/aw/tobus/detail/binary_event_traits_helpers.hpp
-    ../include/aw/tobus/detail/event_traits_impl.hpp
-    ../include/aw/tobus/event_traits/binary_event_traits.hpp
-    ../include/aw/tobus/event_traits/json_event_traits.hpp
-    ../include/aw/tobus/event_type_id.hpp
-    ../include/aw/tobus/subscription.hpp
-    ../include/aw/tobus/tobus.hpp
-    ../include/aw/tobus/transport_kind.hpp
-    ../include/aw/tobus/transports/framed_bus.hpp
-    ../include/aw/tobus/transports/in_process_bus.hpp
-    ../include/aw/tobus/transports/unix_socket_bus.hpp
-    ../include/aw/tobus/transports/tcp_server_bus.hpp
-    ../include/aw/tobus/transports/http_bus.hpp
-    ../include/aw/tobus/transports/websocket_bus.hpp
-    ../include/aw/tobus/transports/redis_bus.hpp
-    ../include/aw/tobus/transports/zeromq_bus.hpp
-    ../include/aw/tobus/transports/rabbitmq_bus.hpp
-    ../include/aw/tobus/transports/kafka_bus.hpp)
-
 if(TOBUS_ENABLE_UNIX_SOCKET)
     list(APPEND TOBUS_SOURCES transports/unix_socket_bus.cpp)
 endif()
@@ -48,7 +22,7 @@ endif()
 
 aw_add_library(TARGET tobus TYPE STATIC ALIAS aw::tobus
     SOURCES ${TOBUS_SOURCES}
-    HEADERS ${TOBUS_HEADERS}
+    HEADERS ${TOBUS_HEADERS_ABS}
     PUBLIC_INCLUDE_DIRS ${CMAKE_CURRENT_SOURCE_DIR}/../include
     PRIVATE_INCLUDE_DIRS ${CMAKE_CURRENT_SOURCE_DIR}
     PUBLIC_LINKS aw::tpl Threads::Threads)
