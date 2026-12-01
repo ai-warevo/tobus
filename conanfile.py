@@ -34,8 +34,9 @@ class AwTobusConan(ConanFile):
         self.version = load(self, os.path.join(self.recipe_folder, "VERSION")).strip()
 
     def requirements(self):
-        # aw-tpl version pinned in the exported recipe; resolved from local cache/remote
-        self.requires("aw-tpl/4.2.7")
+        # Read aw-tpl version from sibling repository
+        tpl_version = load(self, os.path.join(os.path.dirname(self.recipe_folder), "tpl", "VERSION")).strip()
+        self.requires(f"aw-tpl/{tpl_version}")
 
     def config_options(self):
         if self.settings.os == "Windows":
