@@ -13,7 +13,7 @@ namespace aw::tobus {
 /**
  * @class UnixSocketBus
  * @brief Not implemented yet. Implement it using @c InProcessBus (delivery) and @c FramedBus (framing) as reference.
- *        Enabled with the CMake option @c TOBUS_ENABLE_UNIX_SOCKET.
+ *        Enabled with the CMake option @c AW_TOBUS_ENABLE_UNIX_SOCKET.
  */
 class UnixSocketBus final : public FramedBus {
 public:

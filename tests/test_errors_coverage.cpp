@@ -7,51 +7,51 @@ using namespace aw::tobus;
 
 TEST_CASE("TransportNotAvailable exception messages include CMake option names", "[errors][coverage]") {
     // Test that all transport kinds generate proper CMake option names
-    // Format should be "TOBUS_ENABLE_<UPPERCASE_NAME>"
+    // Format should be "AW_TOBUS_ENABLE_<UPPERCASE_NAME>"
 
     SECTION("in_process") {
         auto msg = std::string(TransportNotAvailable(TransportKind::in_process).what());
-        REQUIRE(msg.find("TOBUS_ENABLE_IN_PROCESS") != std::string::npos);
+        REQUIRE(msg.find("AW_TOBUS_ENABLE_IN_PROCESS") != std::string::npos);
     }
 
     SECTION("unix_socket") {
         auto msg = std::string(TransportNotAvailable(TransportKind::unix_socket).what());
-        REQUIRE(msg.find("TOBUS_ENABLE_UNIX_SOCKET") != std::string::npos);
+        REQUIRE(msg.find("AW_TOBUS_ENABLE_UNIX_SOCKET") != std::string::npos);
     }
 
     SECTION("tcp_server") {
         auto msg = std::string(TransportNotAvailable(TransportKind::tcp_server).what());
-        REQUIRE(msg.find("TOBUS_ENABLE_TCP_SERVER") != std::string::npos);
+        REQUIRE(msg.find("AW_TOBUS_ENABLE_TCP_SERVER") != std::string::npos);
     }
 
     SECTION("http") {
         auto msg = std::string(TransportNotAvailable(TransportKind::http).what());
-        REQUIRE(msg.find("TOBUS_ENABLE_HTTP") != std::string::npos);
+        REQUIRE(msg.find("AW_TOBUS_ENABLE_HTTP") != std::string::npos);
     }
 
     SECTION("websocket") {
         auto msg = std::string(TransportNotAvailable(TransportKind::websocket).what());
-        REQUIRE(msg.find("TOBUS_ENABLE_WEBSOCKET") != std::string::npos);
+        REQUIRE(msg.find("AW_TOBUS_ENABLE_WEBSOCKET") != std::string::npos);
     }
 
     SECTION("redis") {
         auto msg = std::string(TransportNotAvailable(TransportKind::redis).what());
-        REQUIRE(msg.find("TOBUS_ENABLE_REDIS") != std::string::npos);
+        REQUIRE(msg.find("AW_TOBUS_ENABLE_REDIS") != std::string::npos);
     }
 
     SECTION("zeromq") {
         auto msg = std::string(TransportNotAvailable(TransportKind::zeromq).what());
-        REQUIRE(msg.find("TOBUS_ENABLE_ZEROMQ") != std::string::npos);
+        REQUIRE(msg.find("AW_TOBUS_ENABLE_ZEROMQ") != std::string::npos);
     }
 
     SECTION("rabbitmq") {
         auto msg = std::string(TransportNotAvailable(TransportKind::rabbitmq).what());
-        REQUIRE(msg.find("TOBUS_ENABLE_RABBITMQ") != std::string::npos);
+        REQUIRE(msg.find("AW_TOBUS_ENABLE_RABBITMQ") != std::string::npos);
     }
 
     SECTION("kafka") {
         auto msg = std::string(TransportNotAvailable(TransportKind::kafka).what());
-        REQUIRE(msg.find("TOBUS_ENABLE_KAFKA") != std::string::npos);
+        REQUIRE(msg.find("AW_TOBUS_ENABLE_KAFKA") != std::string::npos);
     }
 }
 
@@ -107,7 +107,7 @@ TEST_CASE("All exception types inherit from TobusError", "[errors][coverage]") {
     // TransportNotAvailable
     TransportNotAvailable nav(TransportKind::redis);
     const TobusError& nav_err = nav;
-    REQUIRE(std::string(nav_err.what()).find("TOBUS_ENABLE_REDIS") != std::string::npos);
+    REQUIRE(std::string(nav_err.what()).find("AW_TOBUS_ENABLE_REDIS") != std::string::npos);
 
     // TransportNotImplemented
     TransportNotImplemented tni("test op");

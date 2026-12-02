@@ -19,11 +19,11 @@
  * @endcode
  *
  * @note This header requires @c nlohmann/json. It is only available when the project is built with
- *       @c TOBUS_ENABLE_JSON=ON. Consumers that do not use @c JsonEventTraits are unaffected.
+ *       @c AW_TOBUS_ENABLE_JSON=ON. Consumers that do not use @c JsonEventTraits are unaffected.
  */
 
-#ifndef TOBUS_HAS_JSON
-#error "json_event_traits.hpp requires TOBUS_HAS_JSON. Build with -DTOBUS_ENABLE_JSON=ON"
+#ifndef AW_TOBUS_HAS_JSON
+#error "json_event_traits.hpp requires AW_TOBUS_HAS_JSON. Build with -DAW_TOBUS_ENABLE_JSON=ON"
 #endif
 
 #include <aw/tobus/event_traits.hpp>

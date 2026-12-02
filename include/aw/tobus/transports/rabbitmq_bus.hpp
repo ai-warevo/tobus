@@ -16,7 +16,7 @@ namespace aw::tobus {
 /**
  * @class RabbitMQBus
  * @brief Not implemented yet. Implement it using @c InProcessBus (delivery) and @c FramedBus (framing) as reference.
- *        Enabled with the CMake option @c TOBUS_ENABLE_RABBITMQ.
+ *        Enabled with the CMake option @c AW_TOBUS_ENABLE_RABBITMQ.
  */
 class RabbitMQBus final : public FramedBus {
 public:

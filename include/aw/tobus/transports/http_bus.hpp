@@ -22,7 +22,7 @@ namespace aw::tobus {
 
 /**
  * @class HTTPBus
- * @brief HTTP relay transport, enabled with @c TOBUS_ENABLE_HTTP.
+ * @brief HTTP relay transport, enabled with @c AW_TOBUS_ENABLE_HTTP.
  */
 class HTTPBus final : public FramedBus {
 public:

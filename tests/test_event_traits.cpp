@@ -302,10 +302,10 @@ TEST_CASE("InProcessBus delivers a custom to_binary event", "[event_traits][bina
 }
 
 // ============================================================================
-// JsonEventTraits (only when TOBUS_HAS_JSON is defined)
+// JsonEventTraits (only when AW_TOBUS_HAS_JSON is defined)
 // ============================================================================
 
-#if TOBUS_HAS_JSON
+#if AW_TOBUS_HAS_JSON
 
 namespace {
 
@@ -367,4 +367,4 @@ TEST_CASE("JsonEventTraits roundtrips nested string content", "[event_traits][js
     REQUIRE(restored.label == "{\"nested\": \"json\"}");
 }
 
-#endif // TOBUS_HAS_JSON
+#endif // AW_TOBUS_HAS_JSON

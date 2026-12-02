@@ -36,7 +36,7 @@ struct aw::tobus::EventTraits<HttpEvent> {
     }
 };
 
-#if TOBUS_HAS_HTTP
+#if AW_TOBUS_HAS_HTTP
 TEST_CASE("HTTPBus relays events between client and server", "[transport][http]") {
     EventBusConfig server_config;
     server_config.transport = TransportKind::http;

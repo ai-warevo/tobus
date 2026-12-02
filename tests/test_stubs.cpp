@@ -1,4 +1,4 @@
-// Every stub header must compile on its own and be well-formed, independent of the TOBUS_ENABLE_* options.
+// Every stub header must compile on its own and be well-formed, independent of the AW_TOBUS_ENABLE_* options.
 #include <catch2/catch_test_macros.hpp>
 
 #include <aw/tobus/transports/framed_bus.hpp>
@@ -68,7 +68,7 @@ TEST_CASE("the header-only broker stubs throw TransportNotImplemented", "[stubs]
     REQUIRE_THROWS_AS(KafkaBus(EventBusConfig{}), TransportNotImplemented);
 }
 
-#if TOBUS_HAS_UNIX_SOCKET && TOBUS_HAS_TCP_SERVER && TOBUS_HAS_WEBSOCKET
+#if AW_TOBUS_HAS_UNIX_SOCKET && AW_TOBUS_HAS_TCP_SERVER && AW_TOBUS_HAS_WEBSOCKET
 TEST_CASE("unimplemented socket transports throw TransportNotImplemented", "[stubs]") {
     REQUIRE_THROWS_AS(UnixSocketBus(EventBusConfig{}), TransportNotImplemented);
     REQUIRE_THROWS_AS(TCPServerBus(EventBusConfig{}), TransportNotImplemented);
@@ -91,7 +91,7 @@ TEST_CASE("FramedBus foundation: origin ids and serializability check", "[stubs]
 }
 
 TEST_CASE("error messages are actionable", "[stubs]") {
-    REQUIRE(std::string(TransportNotAvailable(TransportKind::redis).what()).find("TOBUS_ENABLE_REDIS") !=
+    REQUIRE(std::string(TransportNotAvailable(TransportKind::redis).what()).find("AW_TOBUS_ENABLE_REDIS") !=
             std::string::npos);
     REQUIRE(std::string(NotSerializable("x.Y").what()).find("x.Y") != std::string::npos);
     REQUIRE(std::string(TransportNotImplemented("Foo").what()).find("Foo") != std::string::npos);

@@ -49,7 +49,7 @@ TEST_CASE("a transport that is not compiled in reports the CMake option", "[fact
             (void)EventBusFactory::create(cfg);
             FAIL("expected TransportNotAvailable for " << to_string(kind));
         } catch (const TransportNotAvailable& ex) {
-            REQUIRE(std::string(ex.what()).find("TOBUS_ENABLE_") != std::string::npos);
+            REQUIRE(std::string(ex.what()).find("AW_TOBUS_ENABLE_") != std::string::npos);
         }
     }
 }

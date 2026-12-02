@@ -16,7 +16,7 @@ namespace aw::tobus {
 /**
  * @class KafkaBus
  * @brief Not implemented yet. Implement it using @c InProcessBus (delivery) and @c FramedBus (framing) as reference.
- *        Enabled with the CMake option @c TOBUS_ENABLE_KAFKA.
+ *        Enabled with the CMake option @c AW_TOBUS_ENABLE_KAFKA.
  */
 class KafkaBus final : public FramedBus {
 public:

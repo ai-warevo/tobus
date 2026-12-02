@@ -21,7 +21,7 @@ public:
 
 /**
  * @brief The requested transport was not compiled in. The message names the CMake option
- *        (e.g. @c TOBUS_ENABLE_REDIS) that enables it.
+ *        (e.g. @c AW_TOBUS_ENABLE_REDIS) that enables it.
  */
 class TransportNotAvailable final : public TobusError {
 public:

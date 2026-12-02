@@ -16,7 +16,7 @@ namespace aw::tobus {
 /**
  * @class RedisBus
  * @brief Not implemented yet. Implement it using @c InProcessBus (delivery) and @c FramedBus (framing) as reference.
- *        Enabled with the CMake option @c TOBUS_ENABLE_REDIS.
+ *        Enabled with the CMake option @c AW_TOBUS_ENABLE_REDIS.
  */
 class RedisBus final : public FramedBus {
 public:

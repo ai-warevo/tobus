@@ -7,7 +7,7 @@ namespace aw::tobus {
 namespace {
 
 std::string option_name(TransportKind kind) {
-    std::string name = "TOBUS_ENABLE_";
+    std::string name = "AW_TOBUS_ENABLE_";
     for (const char c : to_string(kind)) {
         name += static_cast<char>(c >= 'a' && c <= 'z' ? c - 'a' + 'A' : c);
     }

@@ -20,7 +20,7 @@
  * Pre-built specialisations are available in @c aw/tobus/event_traits/:
  * - @c BinaryEventTraits<T> — serialises trivially-copyable types (≤ 255 bytes) with @c std::memcpy,
  *   or supports custom @c to_binary()/@c from_binary() for complex types.
- * - @c JsonEventTraits<T> — serialises to/from JSON via @c nlohmann/json. Requires @c TOBUS_ENABLE_JSON.
+ * - @c JsonEventTraits<T> — serialises to/from JSON via @c nlohmann/json. Requires @c AW_TOBUS_ENABLE_JSON.
  *
  * Example with a pre-built trait:
  * @code

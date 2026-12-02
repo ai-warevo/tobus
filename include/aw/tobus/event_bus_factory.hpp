@@ -16,7 +16,7 @@ namespace aw::tobus {
 /**
  * @class EventBusFactory
  * @brief Plain dispatch over @c TransportKind. Transports are compiled in with the CMake options
- *        @c TOBUS_ENABLE_<TRANSPORT>; there is no runtime self-registration (it would be dropped by static linking).
+ *        @c AW_TOBUS_ENABLE_<TRANSPORT>; there is no runtime self-registration (it would be dropped by static linking).
  */
 class EventBusFactory {
 public:

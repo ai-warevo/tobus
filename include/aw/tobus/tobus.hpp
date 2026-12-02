@@ -10,7 +10,7 @@
  * Pre-built @c EventTraits specialisations live in @c aw/tobus/event_traits/ — include them explicitly:
  * @code
  * #include <aw/tobus/event_traits/binary_event_traits.hpp>
- * #include <aw/tobus/event_traits/json_event_traits.hpp>  // requires -DTOBUS_ENABLE_JSON
+ * #include <aw/tobus/event_traits/json_event_traits.hpp>  // requires -DAW_TOBUS_ENABLE_JSON
  * @endcode
  */
 
