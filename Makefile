@@ -111,17 +111,19 @@ lint-staged:
 		echo "No staged C/C++ files to lint"; \
 	fi
 
-install:
-	@if [ ! -d "../tpl" ]; then git clone --depth=1 https://github.com/ai-warevo/tpl.git ../tpl; fi
+create-deps:
 	conan create ../tpl -pr:a=$(CONAN_PROFILE_PATH) -s build_type=$(BUILD_TYPE) --build=missing
 
+install:
+	@if [ ! -d "../tpl" ]; then git clone https://github.com/ai-warevo/tpl.git ../tpl; fi
+	"$(MAKE)" create-deps
+
 deps: install
-	conan install $(CONAN_FILE) -pr:a=$(CONAN_PROFILE_PATH) -s build_type=$(BUILD_TYPE) --output-folder=build/$(PRESET) --build=missing
+	conan install $(CONAN_FILE) --lockfile=$(CONAN_LOCK) --lockfile-partial -pr:a=$(CONAN_PROFILE_PATH) -s build_type=$(BUILD_TYPE) --output-folder=build/$(PRESET) --build=missing
 
 update-deps:
 	cd ../tpl && git pull
 	conan remove "aw_tpl/*" -c
-	conan create ../tpl -pr:a=$(CONAN_PROFILE_PATH) -s build_type=$(BUILD_TYPE) --build=missing
 	"$(MAKE)" deps
 
 build: deps
