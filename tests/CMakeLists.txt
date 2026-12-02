@@ -11,6 +11,7 @@ add_executable(tobus_tests
 )
 
 target_link_libraries(tobus_tests PRIVATE aw::tobus Catch2::Catch2WithMain)
+target_include_directories(tobus_tests PRIVATE "${CMAKE_SOURCE_DIR}/src")
 
 add_test(NAME tobus COMMAND tobus_tests)
 add_test(NAME tobus_concurrency COMMAND tobus_tests "[threads]")
