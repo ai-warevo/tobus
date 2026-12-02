@@ -112,8 +112,8 @@ lint-staged:
 	fi
 
 install:
-	@if [ ! -d "../tpl" ]; then git clone https://github.com/ai-warevo/tpl.git ../tpl; fi
-	conan create ../tpl -pr:a=$(CONAN_PROFILE_PATH) -s build_type=$(BUILD_TYPE)
+	@if [ ! -d "../tpl" ]; then git clone --depth=1 https://github.com/ai-warevo/tpl.git ../tpl; fi
+	conan create ../tpl -pr:a=$(CONAN_PROFILE_PATH) -s build_type=$(BUILD_TYPE) --build=missing
 
 deps: install
 	conan install $(CONAN_FILE) -pr:a=$(CONAN_PROFILE_PATH) -s build_type=$(BUILD_TYPE) --output-folder=build/$(PRESET) --build=missing
@@ -121,7 +121,7 @@ deps: install
 update-deps:
 	cd ../tpl && git pull
 	conan remove "aw_tpl/*" -c
-	conan create ../tpl -pr:a=$(CONAN_PROFILE_PATH) -s build_type=$(BUILD_TYPE)
+	conan create ../tpl -pr:a=$(CONAN_PROFILE_PATH) -s build_type=$(BUILD_TYPE) --build=missing
 	"$(MAKE)" deps
 
 build: deps
