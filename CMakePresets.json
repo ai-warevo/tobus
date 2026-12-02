@@ -13,8 +13,10 @@
             "binaryDir": "${sourceDir}/build/${presetName}",
             "cacheVariables": {
                 "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
-                "AW_TPL_BUILD_TESTS": "ON",
-                "AW_TPL_WARNINGS_AS_ERRORS": "ON"
+                "CMAKE_INSTALL_PREFIX": "${sourceDir}/dist/${presetName}",
+                "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/build/${presetName}/conan_toolchain.cmake",
+                "AW_TOBUS_BUILD_TESTS": "ON",
+                "AW_TOBUS_BUILD_EXAMPLES": "OFF"
             }
         },
         {

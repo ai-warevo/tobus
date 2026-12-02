@@ -1,6 +1,12 @@
 VERSION ?= 0.0.1
 PRESET  ?= gcc-15-debug
 
+# ── Toolchains & Conan ──
+CONAN_PROFILE := $(subst .,-,$(basename $(subst -,.,$(PRESET))))
+CONAN_PROFILE_PATH := conan/profiles/$(CONAN_PROFILE)
+BUILD_TYPE    := $(if $(filter %-release,$(PRESET)),Release,Debug)
+CONAN_FILE    ?= conanfile.py
+
 # ── Format & Lint ──
 CLANG_FORMAT ?= clang-format-22
 LINT_PRESET  ?= clang-22-libcxx-debug
@@ -36,13 +42,14 @@ CPP_SOURCE_FILES = $(shell find src tests -type f \( -false $(patsubst %,-o -nam
 # Debug/Release install config: check for explicit -debug suffix to avoid false matches
 CMAKE_INSTALL_CONFIG := $(if $(filter %-debug,$(PRESET)),Debug,Release)
 
-.PHONY: help format format-staged lint lint-staged build test asan tsan coverage clean
+.PHONY: help format format-staged lint lint-staged build test asan tsan coverage clean deps update-deps install
 
 help:
 	@echo "Reusable Makefile (v$(VERSION), default PRESET=$(PRESET))"
 	@echo ""
 	@echo "Targets:"
 	@echo "  make help           Show this help message"
+	@echo "  make deps           Install Conan dependencies for PRESET"
 	@echo "  make format         Format all C/C++ files with clang-format"
 	@echo "  make format-staged  Format staged C/C++ files and re-add to git"
 	@echo "  make lint           Run clang-format check and clang-tidy ($(LINT_PRESET))"
@@ -61,6 +68,7 @@ help:
 	@echo "  msvc-debug | msvc-release"
 	@echo ""
 	@echo "Examples:"
+	@echo "  make deps PRESET=gcc-15-debug"
 	@echo "  make build PRESET=gcc-15-debug"
 	@echo "  make test  PRESET=gcc-15-debug"
 
@@ -79,30 +87,22 @@ format-staged:
 
 lint:
 	@if ! command -v $(CLANG_FORMAT) >/dev/null 2>&1 || ! command -v $(CLANG_TIDY) >/dev/null 2>&1; then \
+		if [ "$$CI" = "true" ]; then \
+			echo "ERROR: $(CLANG_FORMAT) or $(CLANG_TIDY) not found in CI"; \
+			exit 1; \
+		fi; \
 		echo "SKIP: lint tools not found"; \
 		exit 0; \
 	fi; \
-	if [ ! -f "build/$(LINT_PRESET)/compile_commands.json" ]; then \
-		echo "Generating compile_commands.json for linting..."; \
-		cmake --preset $(LINT_PRESET); \
-	fi; \
-	if [ -n "$(CPP_FILES)" ]; then \
-		$(CLANG_FORMAT) --dry-run --Werror $(CPP_FILES); \
-	fi; \
-	if [ -n "$(CPP_SOURCE_FILES)" ]; then \
-		$(CLANG_TIDY) -p build/$(LINT_PRESET) $(CLANG_TIDY_WARNINGS_AS_ERRORS) $(CPP_SOURCE_FILES); \
-	else \
-		echo "OK (no source files to lint)"; \
-	fi
+	"$(MAKE)" build PRESET=$(LINT_PRESET); \
+	if [ -n "$(CPP_FILES)" ]; then $(CLANG_FORMAT) --dry-run --Werror $(CPP_FILES); fi; \
+	if [ -n "$(CPP_SOURCE_FILES)" ]; then $(CLANG_TIDY) -p build/$(LINT_PRESET) $(CLANG_TIDY_WARNINGS_AS_ERRORS) $(CPP_SOURCE_FILES); fi
 
 lint-staged:
 	@STAGED=$$(git diff --cached --name-only --diff-filter=ACMR 2>/dev/null | grep -E '$(CPP_EXT_REGEX)' || true); \
 	if [ -n "$$STAGED" ]; then \
 		$(CLANG_FORMAT) --dry-run --Werror $$STAGED; \
-		if [ ! -f "build/$(LINT_PRESET)/compile_commands.json" ]; then \
-			echo "Generating compile_commands.json for linting..."; \
-			cmake --preset $(LINT_PRESET); \
-		fi; \
+		"$(MAKE)" build PRESET=$(LINT_PRESET); \
 		STAGED_SRC=$$(echo "$$STAGED" | tr ' ' '\n' | grep -E '\.($(subst $(eval) ,|,$(SRC_EXTS)))$$' || true); \
 		if [ -n "$$STAGED_SRC" ]; then \
 			$(CLANG_TIDY) -p build/$(LINT_PRESET) $(CLANG_TIDY_WARNINGS_AS_ERRORS) $$STAGED_SRC; \
@@ -111,10 +111,23 @@ lint-staged:
 		echo "No staged C/C++ files to lint"; \
 	fi
 
-build:
+install:
+	@if [ ! -d "../tpl" ]; then git clone https://github.com/ai-warevo/tpl.git ../tpl; fi
+	conan create ../tpl -pr:a=$(CONAN_PROFILE_PATH) -s build_type=$(BUILD_TYPE)
+
+deps: install
+	conan install $(CONAN_FILE) -pr:a=$(CONAN_PROFILE_PATH) -s build_type=$(BUILD_TYPE) --output-folder=build/$(PRESET) --build=missing
+
+update-deps:
+	cd ../tpl && git pull
+	conan remove "aw_tpl/*" -c
+	conan create ../tpl -pr:a=$(CONAN_PROFILE_PATH) -s build_type=$(BUILD_TYPE)
+	"$(MAKE)" deps
+
+build: deps
 	cmake --preset $(PRESET)
 	cmake --build --preset $(PRESET) --parallel
-	cmake --install build/$(PRESET) --config $(CMAKE_INSTALL_CONFIG) --prefix dist/$(PRESET)
+	cmake --install build/$(PRESET) --config $(CMAKE_INSTALL_CONFIG)
 
 test:
 	ctest --preset $(PRESET) --output-on-failure

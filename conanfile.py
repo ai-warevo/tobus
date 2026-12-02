@@ -1,11 +1,11 @@
 from conan import ConanFile
-from conan.tools.cmake import CMake, cmake_layout, CMakeToolchain, CMakeDeps
+from conan.tools.cmake import CMake, CMakeToolchain, CMakeDeps
 from conan.tools.files import copy, load
 import os
 
 
 class AwTobusConan(ConanFile):
-    name = "aw-tobus"
+    name = "aw_tobus"
     description = "Typed event bus with pluggable transports"
     license = "MIT"
     settings = "os", "compiler", "build_type", "arch"
@@ -33,25 +33,25 @@ class AwTobusConan(ConanFile):
         self.version = load(self, os.path.join(self.recipe_folder, "VERSION")).strip()
 
     def requirements(self):
-        self.requires("aw-tpl/[*]")
+        self.requires("aw_tpl/[*]")
+
+    def build_requirements(self):
+        self.test_requires("catch2/[>=3.0]")
 
     def config_options(self):
         if self.settings.os == "Windows":
             del self.options.fPIC
 
-    def layout(self):
-        cmake_layout(self)
-
     def generate(self):
         tc = CMakeToolchain(self)
-        tc.variables["TOBUS_BUILD_TESTS"] = False
-        tc.variables["TOBUS_BUILD_EXAMPLES"] = False
-        tc.variables["TOBUS_INSTALL"] = False
-        tc.variables["TOBUS_ENABLE_UNIX_SOCKET"] = self.options.enable_unix_socket
-        tc.variables["TOBUS_ENABLE_TCP_SERVER"] = self.options.enable_tcp_server
-        tc.variables["TOBUS_ENABLE_HTTP"] = self.options.enable_http
-        tc.variables["TOBUS_ENABLE_WEBSOCKET"] = self.options.enable_websocket
-        tc.variables["TOBUS_ENABLE_JSON"] = self.options.enable_json
+        tc.variables["AW_TOBUS_BUILD_TESTS"] = False
+        tc.variables["AW_TOBUS_BUILD_EXAMPLES"] = False
+        tc.variables["AW_TOBUS_INSTALL"] = False
+        tc.variables["AW_TOBUS_ENABLE_UNIX_SOCKET"] = self.options.enable_unix_socket
+        tc.variables["AW_TOBUS_ENABLE_TCP_SERVER"] = self.options.enable_tcp_server
+        tc.variables["AW_TOBUS_ENABLE_HTTP"] = self.options.enable_http
+        tc.variables["AW_TOBUS_ENABLE_WEBSOCKET"] = self.options.enable_websocket
+        tc.variables["AW_TOBUS_ENABLE_JSON"] = self.options.enable_json
         tc.generate()
         CMakeDeps(self).generate()
 
@@ -75,6 +75,6 @@ class AwTobusConan(ConanFile):
 
     def package_info(self):
         self.cpp_info.includedirs = ["include"]
-        self.cpp_info.libs = ["tobus"]
-        self.cpp_info.set_property("cmake_target_name", "aw::tobus")
-        self.cpp_info.set_property("cmake_file_name", "aw-tobus")
+        self.cpp_info.libs = ["aw_tobus"]
+        self.cpp_info.set_property("cmake_target_name", "aw::aw_tobus")
+        self.cpp_info.set_property("cmake_file_name", "aw_tobus")

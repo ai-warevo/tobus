@@ -27,7 +27,7 @@ option(AW_TOBUS_ENABLE_JSON        "Build with nlohmann/json support"          O
 find_package(Threads REQUIRED)
 find_package(aw_tpl REQUIRED)
 
-if(TOBUS_ENABLE_JSON)
+if(AW_TOBUS_ENABLE_JSON)
     find_package(nlohmann_json REQUIRED)
 endif()
 
@@ -86,15 +86,8 @@ endif()
 # Tests
 include(CTest)
 if(AW_TOBUS_BUILD_TESTS AND BUILD_TESTING)
-    if(NOT Catch2_FOUND)
-        find_package(Catch2 QUIET)
-    endif()
-    
-    if(Catch2_FOUND)
-        add_subdirectory(tests)
-    else()
-        message(STATUS "Catch2 not found; skipping tobus tests")
-    endif()
+    find_package(Catch2 REQUIRED)
+    add_subdirectory(tests)
 endif()
 
 # Install
