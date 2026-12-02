@@ -28,19 +28,12 @@ class AwTobusConan(ConanFile):
         "enable_json": False,
     }
     exports_sources = "CMakeLists.txt", "VERSION", "include/*", "src/*", "tests/*"
-    exports = "tpl_version.txt"
-
-    def export(self):
-        tpl_version = load(self, os.path.join(os.path.dirname(self.recipe_folder), "tpl", "VERSION")).strip()
-        with open(os.path.join(self.export_folder, "tpl_version.txt"), "w") as f:
-            f.write(tpl_version)
 
     def set_version(self):
         self.version = load(self, os.path.join(self.recipe_folder, "VERSION")).strip()
 
     def requirements(self):
-        tpl_version = load(self, os.path.join(self.recipe_folder, "tpl_version.txt")).strip()
-        self.requires(f"aw-tpl/{tpl_version}")
+        self.requires("aw-tpl/[*]")
 
     def config_options(self):
         if self.settings.os == "Windows":
