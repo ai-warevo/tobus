@@ -68,6 +68,10 @@ class AwTobusConan(ConanFile):
              src=self.build_folder,
              dst=os.path.join(self.package_folder, "lib"),
              keep_path=False)
+        copy(self, "*.lib",
+             src=self.build_folder,
+             dst=os.path.join(self.package_folder, "lib"),
+             keep_path=False)
 
     def package_info(self):
         self.cpp_info.includedirs = ["include"]
