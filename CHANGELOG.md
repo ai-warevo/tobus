@@ -19,6 +19,12 @@ Maintainer notes (see CLAUDE.md, "Changelog & releases"):
 - Comprehensive `FramedBus` test coverage for edge cases: origin filtering, deserialization errors, type collisions, and transport error handling in `test_framed_bus_coverage.cpp`
 - Comprehensive error exception test coverage in `test_errors_coverage.cpp`: all `TransportKind` values, exception message formatting, and inheritance hierarchy
 
+## [0.5.10] - 2026-12-02
+
+### Fixed
+
+- fixes
+
 ## [0.5.9] - 2026-12-02
 
 ### Fixed
