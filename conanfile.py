@@ -33,10 +33,8 @@ class AwTobusConan(ConanFile):
         self.version = load(self, os.path.join(self.recipe_folder, "VERSION")).strip()
 
     def requirements(self):
+        self.requires("catch2/[>=3.0]")
         self.requires("aw_tpl/[*]")
-
-    def build_requirements(self):
-        self.test_requires("catch2/[>=3.0]")
 
     def config_options(self):
         if self.settings.os == "Windows":
