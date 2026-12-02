@@ -41,11 +41,13 @@ public:
     Probe()
         : FramedBus(EventBusConfig{}) {}
     [[nodiscard]] std::string_view transport_name() const noexcept override { return "probe"; }
+    using FramedBus::publish_raw;
     using FramedBus::receive_frame;
     using FramedBus::require_serializable;
-    void send_frame(const Frame&) override {}
-    using FramedBus::publish_raw;
     using FramedBus::subscribe_raw;
+
+protected:
+    void send_frame(const Frame&) override {}
 };
 
 } // namespace

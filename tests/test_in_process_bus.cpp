@@ -411,7 +411,7 @@ TEST_CASE("publishing a type whose id is taken by another type throws instead of
 
 TEST_CASE("the collision message names the offending event", "[in_process][errors]") {
     InProcessBus bus;
-    auto a = bus.subscribe<CollideA>([](const CollideA&) -> Task<void> { co_return; });
+    [[maybe_unused]] auto a = bus.subscribe<CollideA>([](const CollideA&) -> Task<void> { co_return; });
     try {
         bus.publish(CollideB{});
         FAIL("expected std::logic_error");

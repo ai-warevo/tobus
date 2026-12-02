@@ -45,7 +45,7 @@ Subscription Dispatcher::subscribe(const EventTypeInfo& type, RawEventHandler ha
     auto shared_handler = std::make_shared<RawEventHandler>(std::move(handler));
     std::uint64_t token = 0;
     {
-        std::lock_guard lock(mtx_);
+        std::scoped_lock lock(mtx_);
         const auto [it, inserted] = identities_.try_emplace(type.id, type.type);
         /* Hash collision: two different C++ types sharing this id would receive each other's events. */
         if (!inserted && *it->second != *type.type) {
@@ -65,7 +65,7 @@ Subscription Dispatcher::subscribe(const EventTypeInfo& type, RawEventHandler ha
 
 void Dispatcher::unsubscribe(EventTypeId id, std::uint64_t token) noexcept {
     try {
-        std::lock_guard lock(mtx_);
+        std::scoped_lock lock(mtx_);
         auto next = std::make_shared<Table>(*table_);
         const auto it = next->find(id);
         if (it == next->end()) {
@@ -83,7 +83,7 @@ void Dispatcher::unsubscribe(EventTypeId id, std::uint64_t token) noexcept {
 std::size_t Dispatcher::subscriber_count(EventTypeId id) const {
     std::shared_ptr<const Table> snapshot;
     {
-        std::lock_guard lock(mtx_);
+        std::scoped_lock lock(mtx_);
         snapshot = table_;
     }
     const auto it = snapshot->find(id);
@@ -93,7 +93,7 @@ std::size_t Dispatcher::subscriber_count(EventTypeId id) const {
 void Dispatcher::dispatch(const EventTypeInfo& type, const std::shared_ptr<const void>& event) {
     std::shared_ptr<const Table> snapshot;
     {
-        std::lock_guard lock(mtx_);
+        std::scoped_lock lock(mtx_);
         /* Type safety: handlers reinterpret the payload as their own type. If another type shares this id, delivering would be undefined behaviour, so refuse instead. */
         const auto known = identities_.find(type.id);
         if (known != identities_.end() && *known->second != *type.type) {

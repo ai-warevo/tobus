@@ -70,6 +70,7 @@ public:
     using FramedBus::report_transport_error;
     using FramedBus::require_serializable;
 
+protected:
     void send_frame(const Frame& /*frame*/) override {
         // No-op for testing
     }

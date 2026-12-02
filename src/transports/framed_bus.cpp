@@ -53,7 +53,7 @@ void FramedBus::publish_raw(const EventTypeInfo& type, std::shared_ptr<const voi
 Subscription FramedBus::subscribe_raw(const EventTypeInfo& type, RawEventHandler handler) {
     require_serializable(type);
     {
-        std::lock_guard lock(decoders_mtx_);
+        std::scoped_lock lock(decoders_mtx_);
         const auto [it, inserted] = event_types_.emplace(type.id, type);
         if (!inserted && it->second.type != type.type) {
             throw std::logic_error("FramedBus: event type id collision for " + std::string(type.name));
@@ -68,7 +68,7 @@ void FramedBus::receive_frame(const Frame& frame) {
     }
     EventTypeInfo type{};
     {
-        std::lock_guard lock(decoders_mtx_);
+        std::scoped_lock lock(decoders_mtx_);
         const auto it = event_types_.find(frame.type);
         if (it == event_types_.end()) {
             return;

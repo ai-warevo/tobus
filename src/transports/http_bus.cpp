@@ -17,7 +17,7 @@
 #include <string_view>
 #include <utility>
 
-#if defined(_WIN32)
+#ifdef _WIN32
 #error "HTTPBus currently requires POSIX sockets"
 #endif
 
@@ -368,13 +368,13 @@ std::string_view HTTPBus::transport_name() const noexcept {
 
 void HTTPBus::send_frame(const Frame& frame) {
     if (server_) {
-        std::lock_guard lock(queue_mtx_);
+        std::scoped_lock lock(queue_mtx_);
         queued_frames_.emplace_back(frame);
         if (queued_frames_.size() > max_queue_size) queued_frames_.erase(queued_frames_.begin());
         cursor_.fetch_add(1, std::memory_order_relaxed);
         return;
     }
-    std::lock_guard lock(outgoing_mtx_);
+    std::scoped_lock lock(outgoing_mtx_);
     outgoing_frames_.emplace_back(frame);
     if (outgoing_frames_.size() > max_queue_size) outgoing_frames_.erase(outgoing_frames_.begin());
 }
@@ -400,7 +400,7 @@ void HTTPBus::run_server() {
                 auto frame = decode_frame(body);
                 receive_frame(frame);
                 {
-                    std::lock_guard lock(queue_mtx_);
+                    std::scoped_lock lock(queue_mtx_);
                     queued_frames_.emplace_back(std::move(frame));
                     if (queued_frames_.size() > max_queue_size) queued_frames_.erase(queued_frames_.begin());
                     cursor_.fetch_add(1, std::memory_order_relaxed);
@@ -412,7 +412,7 @@ void HTTPBus::run_server() {
         } else if (method == "GET" && path.starts_with("/poll?after=")) {
             try {
                 const auto after = parse_cursor(path);
-                std::lock_guard lock(queue_mtx_);
+                std::scoped_lock lock(queue_mtx_);
                 const auto sequence = cursor_.load(std::memory_order_relaxed);
                 std::string response_body = std::to_string(sequence) + "\n";
                 const auto earliest = sequence >= queued_frames_.size() ? sequence - queued_frames_.size() : 0;
@@ -441,7 +441,7 @@ void HTTPBus::run_client() {
         try {
             std::vector<Frame> pending;
             {
-                std::lock_guard lock(outgoing_mtx_);
+                std::scoped_lock lock(outgoing_mtx_);
                 pending.swap(outgoing_frames_);
             }
             std::size_t sent_count = 0;
@@ -453,7 +453,7 @@ void HTTPBus::run_client() {
                 }
             } catch (...) {
                 report_transport_error(std::current_exception());
-                std::lock_guard lock(outgoing_mtx_);
+                std::scoped_lock lock(outgoing_mtx_);
                 outgoing_frames_.insert(
                     outgoing_frames_.begin(),
                     std::make_move_iterator(pending.begin() + static_cast<std::ptrdiff_t>(sent_count)),

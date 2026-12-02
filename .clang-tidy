@@ -88,6 +88,9 @@ Checks:
   - '-cppcoreguidelines-init-variables'
   # Pointer arithmetic: binary buffer access requires pointer arithmetic
   - '-cppcoreguidelines-pro-bounds-pointer-arithmetic'
+  # Unchecked container access: operator[] is used throughout with validated indices
+  # (binary serialization, test assertions with known-size buffers, HTTP parsing)
+  - '-cppcoreguidelines-pro-bounds-avoid-unchecked-container-access'
   # TODO format: placeholder stubs for future transport implementations
   - '-google-readability-todo'
   # String view data usage: dlsym requires C-string, not applicable
